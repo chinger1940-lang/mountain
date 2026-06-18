@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>山林知識系統</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600&family=Noto+Sans+TC:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1714;
+    --ink-2: #3d3830;
+    --ink-3: #6b6357;
+    --paper: #f7f4ef;
+    --paper-2: #ede9e1;
+    --paper-3: #e2ddd3;
+    --forest: #2d4a3e;
+    --forest-2: #3d6654;
+    --moss: #5a7d5f;
+    --bark: #7a5c3a;
+    --stone: #8a9a8f;
+    --sky: #4a7a9b;
+    --gold: #b8922a;
+    --red: #8b3a3a;
+    --accent: #c4773a;
+    --line: rgba(26,23,20,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--forest);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 56px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .nav-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: #e8e0d0;
+    letter-spacing: 0.04em;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .nav-brand .leaf {
+    width: 24px; height: 24px;
+    background: var(--moss);
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    display: inline-block;
+    position: relative;
+  }
+
+  .nav-links {
+    display: flex; gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(232,224,208,0.75);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    transition: color 0.2s;
+    font-weight: 400;
+  }
+
+  .nav-links a:hover { color: #e8e0d0; }
+
+  /* HERO */
+  .hero {
+    margin-top: 56px;
+    min-height: 480px;
+    background: var(--forest);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(90,125,95,0.3) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(45,74,62,0.5) 0%, transparent 50%);
+  }
+
+  .hero-lines {
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 79px,
+      rgba(255,255,255,0.03) 79px,
+      rgba(255,255,255,0.03) 80px
+    );
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 5rem 2.5rem 5rem 5rem;
+    display: flex; flex-direction: column; justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    color: var(--stone);
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4rem);
+    color: #e8e0d0;
+    line-height: 1.1;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--moss);
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem;
+    color: rgba(232,224,208,0.65);
+    max-width: 36ch;
+    line-height: 1.9;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+
+  .btn {
+    padding: 0.65rem 1.6rem;
+    border-radius: 2px;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-weight: 400;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: 1px solid var(--accent);
+  }
+  .btn-primary:hover { background: #b56730; }
+
+  .btn-ghost {
+    background: transparent;
+    color: rgba(232,224,208,0.8);
+    border: 1px solid rgba(232,224,208,0.3);
+  }
+  .btn-ghost:hover { border-color: rgba(232,224,208,0.6); color: #e8e0d0; }
+
+  .hero-visual {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+    padding: 3rem;
+  }
+
+  /* mountain SVG illustration */
+  .mountain-art {
+    width: 100%; max-width: 360px;
+    opacity: 0.9;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--paper-3);
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .stat-item {
+    padding: 1.5rem;
+    text-align: center;
+    border-right: 1px solid var(--line);
+  }
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: var(--forest);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--ink-3);
+    letter-spacing: 0.06em;
+  }
+
+  /* MAIN CONTENT */
+  main { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem; }
+
+  /* SECTION HEADERS */
+  .section-header {
+    display: flex; align-items: baseline; gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 0.9rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+  }
+
+  .section-block { margin-bottom: 5rem; }
+
+  /* LNT 7 PRINCIPLES */
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .principle-card {
+    background: var(--paper);
+    padding: 1.75rem;
+    transition: background 0.2s;
+    cursor: default;
+  }
+  .principle-card:hover { background: var(--paper-2); }
+
+  .principle-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.5rem;
+    color: var(--paper-3);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .principle-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--forest);
+    margin-bottom: 0.75rem;
+  }
+
+  .principle-text {
+    font-size: 0.82rem;
+    color: var(--ink-2);
+    line-height: 1.85;
+  }
+
+  .principle-tag {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    background: rgba(45,74,62,0.08);
+    color: var(--forest);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    border-radius: 1px;
+  }
+
+  /* TABS for 體能/背包/睡眠/宿營 */
+  .tab-system { }
+
+  .tab-nav {
+    display: flex;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 2rem;
+    gap: 0;
+  }
+
+  .tab-btn {
+    padding: 0.75rem 1.5rem;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+    transition: all 0.2s;
+    margin-bottom: -1px;
+    font-weight: 400;
+  }
+
+  .tab-btn:hover { color: var(--forest); }
+  .tab-btn.active {
+    color: var(--forest);
+    border-bottom-color: var(--forest);
+    font-weight: 500;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* PACE CALCULATOR */
+  .calculator {
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    padding: 2rem;
+    border-radius: 2px;
+  }
+
+  .calc-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.04em;
+  }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--ink-3);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+  }
+
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 1px;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 0.88rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+  .form-group input:focus, .form-group select:focus {
+    border-color: var(--forest);
+  }
+
+  .calc-result {
+    background: var(--forest);
+    color: #e8e0d0;
+    padding: 1.5rem;
+    border-radius: 1px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .result-item .result-val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .result-item .result-label {
+    font-size: 0.7rem;
+    color: var(--stone);
+    letter-spacing: 0.06em;
+  }
+
+  /* GRADE VISUAL */
+  .grade-bars {
+    display: flex; flex-direction: column; gap: 0.75rem;
+  }
+
+  .grade-row {
+    display: grid;
+    grid-template-columns: 120px 1fr 80px;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.8rem;
+  }
+
+  .grade-label { color: var(--ink-3); }
+
+  .grade-bar-bg {
+    height: 8px;
+    background: var(--paper-3);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+
+  .grade-bar-fill {
+    height: 100%;
+    background: var(--forest);
+    border-radius: 1px;
+    transition: width 0.8s ease;
+  }
+
+  .grade-speed { text-align: right; font-weight: 500; color: var(--ink-2); }
+
+  /* TABLE */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+
+  .data-table th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    background: var(--forest);
+    color: rgba(232,224,208,0.85);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+  }
+
+  .data-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-2);
+    vertical-align: top;
+  }
+
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: var(--paper-2); }
+
+  .badge {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    border-radius: 1px;
+    font-weight: 500;
+  }
+  .badge-green { background: rgba(45,74,62,0.1); color: var(--forest); }
+  .badge-amber { background: rgba(184,146,42,0.12); color: #7a5f10; }
+  .badge-red { background: rgba(139,58,58,0.1); color: var(--red); }
+
+  /* SLEEPING SYSTEM */
+  .sleep-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .sleep-card {
+    border: 1px solid var(--line);
+    padding: 1.5rem;
+    background: var(--paper);
+  }
+
+  .sleep-card-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--forest);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+
+  .sleep-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot-blue { background: var(--sky); }
+  .dot-amber { background: var(--gold); }
+  .dot-green { background: var(--moss); }
+  .dot-bark { background: var(--bark); }
+
+  .compare-row {
+    display: flex; justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.8rem;
+  }
+  .compare-row:last-child { border-bottom: none; }
+  .compare-row .label { color: var(--ink-3); }
+  .compare-row .value { color: var(--ink-2); font-weight: 500; }
+
+  /* TENT comparison */
+  .tent-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-top: 1rem;
+  }
+
+  .tent-card {
+    background: var(--paper);
+    padding: 1.5rem;
+  }
+
+  .tent-card.featured { background: var(--forest); }
+  .tent-card.featured .tent-name { color: #e8e0d0; }
+  .tent-card.featured .tent-type { color: var(--stone); }
+  .tent-card.featured .tent-desc { color: rgba(232,224,208,0.7); }
+  .tent-card.featured .tent-pro { color: rgba(232,224,208,0.85); }
+  .tent-card.featured .tent-con { color: rgba(232,224,208,0.5); }
+
+  .tent-badge {
+    font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+    background: var(--accent); color: #fff;
+    padding: 0.15rem 0.5rem; border-radius: 1px;
+    display: inline-block; margin-bottom: 0.75rem;
+  }
+
+  .tent-name {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1rem; font-weight: 600;
+    color: var(--forest); margin-bottom: 0.25rem;
+  }
+
+  .tent-type { font-size: 0.72rem; color: var(--ink-3); letter-spacing: 0.06em; margin-bottom: 1rem; }
+  .tent-desc { font-size: 0.8rem; color: var(--ink-2); line-height: 1.75; margin-bottom: 1rem; }
+
+  .tent-pro, .tent-con {
+    font-size: 0.75rem; line-height: 1.8;
+  }
+  .tent-pro { color: var(--moss); }
+  .tent-con { color: var(--red); }
+
+  /* TRAINING PLAN */
+  .training-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .training-card {
+    border: 1px solid var(--line);
+    padding: 1.25rem;
+  }
+
+  .training-icon {
+    width: 36px; height: 36px;
+    background: rgba(45,74,62,0.1);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 0.75rem;
+    font-size: 1.1rem;
+  }
+
+  .training-name {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.9rem; font-weight: 400;
+    color: var(--forest); margin-bottom: 0.5rem;
+  }
+  .training-text { font-size: 0.78rem; color: var(--ink-3); line-height: 1.8; }
+
+  .progress-list { display: flex; flex-direction: column; gap: 0.5rem; }
+
+  .progress-row {
+    display: grid;
+    grid-template-columns: 60px 1fr 80px;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.78rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .progress-row:last-child { border-bottom: none; }
+  .prog-week { color: var(--ink-3); }
+  .prog-bar-bg { height: 4px; background: var(--paper-3); border-radius: 1px; overflow: hidden; }
+  .prog-bar-fill { height: 100%; background: var(--accent); border-radius: 1px; }
+  .prog-target { text-align: right; color: var(--ink-2); font-weight: 500; }
+
+  /* GUARDIAN */
+  .guardian-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .info-list {
+    display: flex; flex-direction: column; gap: 0;
+  }
+
+  .info-row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.82rem;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-key {
+    color: var(--ink-3);
+    letter-spacing: 0.04em;
+    font-size: 0.75rem;
+    padding-top: 0.05rem;
+  }
+  .info-val { color: var(--ink-2); line-height: 1.75; }
+
+  .alert-box {
+    background: rgba(139,58,58,0.06);
+    border-left: 3px solid var(--red);
+    padding: 1rem 1.25rem;
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    color: var(--ink-2);
+    line-height: 1.8;
+  }
+
+  .tip-box {
+    background: rgba(45,74,62,0.06);
+    border-left: 3px solid var(--moss);
+    padding: 1rem 1.25rem;
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    color: var(--ink-2);
+    line-height: 1.8;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(232,224,208,0.5);
+    padding: 3rem 5rem;
+    font-size: 0.78rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .footer-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: rgba(232,224,208,0.85);
+    margin-bottom: 0.75rem;
+  }
+  .footer-desc { line-height: 1.9; color: rgba(232,224,208,0.4); }
+
+  .footer-col-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(232,224,208,0.4);
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+  .footer-links a { color: rgba(232,224,208,0.5); text-decoration: none; }
+  .footer-links a:hover { color: rgba(232,224,208,0.85); }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(16px); transition: all 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .hero-content { padding: 3rem 1.5rem; }
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    main { padding: 2rem 1rem; }
+    .calc-grid { grid-template-columns: 1fr; }
+    .sleep-grid { grid-template-columns: 1fr; }
+    .tent-grid { grid-template-columns: 1fr; }
+    .guardian-layout { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr; padding: 2rem 1.5rem; }
+    .calc-result { grid-template-columns: 1fr; gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <span class="leaf"></span>
+    山林知識系統
+  </div>
+  <ul class="nav-links">
+    <li><a href="#lnt">無痕山林</a></li>
+    <li><a href="#gear">裝備系統</a></li>
+    <li><a href="#training">體能訓練</a></li>
+    <li><a href="#guardian">留守人</a></li>
+    <li><a href="#calculator">行程計算</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Taiwan Mountain Knowledge</p>
+    <h1 class="hero-title">山林，<em>以敬意</em><br>走入。</h1>
+    <p class="hero-subtitle">從無痕山林原則、裝備系統、體能訓練到行程規劃，<br>一站式登山知識整合平台。</p>
+    <div class="hero-cta">
+      <a href="#lnt" class="btn btn-primary">開始學習</a>
+      <a href="#calculator" class="btn btn-ghost">行程計算器</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <svg class="mountain-art" viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- distant mountains -->
+      <polygon points="0,200 60,100 120,200" fill="rgba(90,125,95,0.25)"/>
+      <polygon points="80,200 160,60 240,200" fill="rgba(90,125,95,0.35)"/>
+      <polygon points="180,200 280,80 360,200" fill="rgba(90,125,95,0.2)"/>
+      <!-- main mountain -->
+      <polygon points="60,240 180,40 300,240" fill="rgba(45,74,62,0.7)"/>
+      <!-- snow cap -->
+      <polygon points="155,68 180,40 205,68 195,80 165,80" fill="rgba(232,224,208,0.7)"/>
+      <!-- tree line -->
+      <path d="M100,220 L110,195 L120,220" fill="rgba(90,125,95,0.5)"/>
+      <path d="M130,225 L140,198 L150,225" fill="rgba(90,125,95,0.5)"/>
+      <path d="M215,225 L225,198 L235,225" fill="rgba(90,125,95,0.5)"/>
+      <path d="M245,220 L255,195 L265,220" fill="rgba(90,125,95,0.5)"/>
+      <!-- ground -->
+      <rect x="0" y="238" width="360" height="42" fill="rgba(45,74,62,0.4)"/>
+      <!-- moon/sun circle -->
+      <circle cx="60" cy="60" r="22" fill="rgba(184,146,42,0.2)" stroke="rgba(184,146,42,0.4)" stroke-width="1"/>
+      <!-- stars -->
+      <circle cx="280" cy="35" r="1.5" fill="rgba(232,224,208,0.6)"/>
+      <circle cx="310" cy="55" r="1" fill="rgba(232,224,208,0.4)"/>
+      <circle cx="295" cy="25" r="1" fill="rgba(232,224,208,0.5)"/>
+      <circle cx="320" cy="40" r="1.5" fill="rgba(232,224,208,0.3)"/>
+      <circle cx="330" cy="20" r="1" fill="rgba(232,224,208,0.4)"/>
+      <!-- elevation lines -->
+      <line x1="0" y1="260" x2="360" y2="260" stroke="rgba(90,125,95,0.15)" stroke-width="0.5"/>
+      <line x1="0" y1="240" x2="360" y2="240" stroke="rgba(90,125,95,0.1)" stroke-width="0.5"/>
+    </svg>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-num">7</span>
+    <span class="stat-label">LNT 原則</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">3</span>
+    <span class="stat-label">帳篷類型</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">6–12</span>
+    <span class="stat-label">週訓練計畫</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">50m</span>
+    <span class="stat-label">排遺最短距水源距離</span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main>
+
+  <!-- SECTION 1: LNT -->
+  <section id="lnt" class="section-block reveal">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">無痕山林 Leave No Trace</h2>
+    </div>
+    <p style="font-size:0.88rem; color:var(--ink-3); margin-bottom:1.5rem; max-width:60ch; line-height:1.9;">
+      透過七大原則減少人類對環境的衝擊，表達對山林的尊敬與熱愛。每一步都是對自然的承諾。
+    </p>
+    <div class="principles-grid">
+      <div class="principle-card">
+        <div class="principle-num">01</div>
+        <div class="principle-title">事先充分的規劃與準備</div>
+        <p class="principle-text">預先了解目的地的生態環境與特殊管制規定，人員太多時宜分組前進，避免砍伐式記號。</p>
+        <span class="principle-tag">規劃</span>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">02</div>
+        <div class="principle-title">行走及宿營時不破壞土地植被</div>
+        <p class="principle-text">走在既有步道上，台灣高山迎風面多生長緩慢的矮叢竹草，不踩踏或開闢新路徑，紮營選使用過的地方。</p>
+        <span class="principle-tag">行進</span>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">03</div>
+        <div class="principle-title">適當處理人為垃圾</div>
+        <p class="principle-text">帶上山的物品都要帶下山，包含廚餘。排遺應距水源至少 50～60m，挖深 10～20cm 的坑洞掩埋。</p>
+        <span class="principle-tag">廢棄物</span>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">04</div>
+        <div class="principle-title">勿取走任何山野的資源</div>
+        <p class="principle-text">不任意取走植物、動物、石頭、枯木，也不要隨意改變或移動這些物品。</p>
+        <span class="principle-tag">保育</span>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">05</div>
+        <div class="principle-title">將營火的使用降至最低</div>
+        <p class="principle-text">盡量使用輕量化爐架或焚火臺，離開時確認火源完全熄滅，並將灰燼散置在遠離營地的地方。</p>
+        <span class="principle-tag">火源</span>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">06</div>
+        <div class="principle-title">保護自然環境與野生生物</div>
+        <p class="principle-text">在適當距離外觀察野生動物，不要跟蹤、接近或餵養。宿營時食物保存密封，減少動物偷食。</p>
+        <span class="principle-tag">生態</span>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">07</div>
+        <div class="principle-title">尊重其他旅行者的權益</div>
+        <p class="principle-text">山屋裡輕聲細語，維持環境整潔，步行時相互問好禮讓，保障每個人良好的遊憩體驗。</p>
+        <span class="principle-tag">禮儀</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: GEAR -->
+  <section id="gear" class="section-block reveal">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">裝備系統</h2>
+    </div>
+
+    <div class="tab-system">
+      <div class="tab-nav">
+        <button class="tab-btn active" onclick="switchTab(event, 'tab-pack')">背包</button>
+        <button class="tab-btn" onclick="switchTab(event, 'tab-sleep')">睡眠系統</button>
+        <button class="tab-btn" onclick="switchTab(event, 'tab-tent')">宿營系統</button>
+      </div>
+
+      <!-- BACKPACK TAB -->
+      <div id="tab-pack" class="tab-panel active">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>行程天數</th>
+              <th>容量</th>
+              <th>重量建議</th>
+              <th>主要內容物</th>
+              <th>難度</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1天內</td>
+              <td>10～30L</td>
+              <td>5kg 以內</td>
+              <td>輕便飲食、衣物、通訊裝備</td>
+              <td><span class="badge badge-green">入門</span></td>
+            </tr>
+            <tr>
+              <td>2天（住山屋）</td>
+              <td>30～50L</td>
+              <td>5～10kg</td>
+              <td>加入炊食、保暖衣物，可能含睡眠系統</td>
+              <td><span class="badge badge-amber">中級</span></td>
+            </tr>
+            <tr>
+              <td>2天以上（宿營）</td>
+              <td>50～80L</td>
+              <td>可能超過 10kg</td>
+              <td>飲食、三大系統裝備、炊煮用具</td>
+              <td><span class="badge badge-red">進階</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="tip-box" style="margin-top:1.5rem">
+          <strong style="color:var(--forest)">背包結構重點：</strong>
+          肩帶、上胸帶、胸帶都可調，讓背包貼近身體重心。髖帶與腰帶有厚墊設計，能將負擔轉移到髖部與腰部。背包越貼近身體重心，行走時的負擔就越小。
+        </div>
+      </div>
+
+      <!-- SLEEP TAB -->
+      <div id="tab-sleep" class="tab-panel">
+        <div class="sleep-grid">
+          <div class="sleep-card">
+            <div class="sleep-card-title">
+              <span class="sleep-dot dot-blue"></span>
+              羽絨睡袋
+            </div>
+            <div class="compare-row"><span class="label">重量</span><span class="value">輕量</span></div>
+            <div class="compare-row"><span class="label">壓縮性</span><span class="value">極佳</span></div>
+            <div class="compare-row"><span class="label">耐潮濕</span><span class="value">較差</span></div>
+            <div class="compare-row"><span class="label">適用氣候</span><span class="value">乾冷環境</span></div>
+            <div class="compare-row"><span class="label">保養難度</span><span class="value">需特殊清洗</span></div>
+          </div>
+          <div class="sleep-card">
+            <div class="sleep-card-title">
+              <span class="sleep-dot dot-amber"></span>
+              人造纖維睡袋
+            </div>
+            <div class="compare-row"><span class="label">重量</span><span class="value">較重</span></div>
+            <div class="compare-row"><span class="label">壓縮性</span><span class="value">普通</span></div>
+            <div class="compare-row"><span class="label">耐潮濕</span><span class="value">佳</span></div>
+            <div class="compare-row"><span class="label">適用氣候</span><span class="value">潮濕多變環境</span></div>
+            <div class="compare-row"><span class="label">保養難度</span><span class="value">一般清洗即可</span></div>
+          </div>
+        </div>
+        <div class="alert-box" style="margin-top:1.5rem">
+          ⚠ 選睡袋要符合當地氣候，雪地用睡袋需達 0°C 以下等級。睡袋和睡墊放在背包最底層。
+        </div>
+      </div>
+
+      <!-- TENT TAB -->
+      <div id="tab-tent" class="tab-panel">
+        <p style="font-size:0.82rem; color:var(--ink-3); margin-bottom:1rem;">有山屋可過夜就不需帶帳篷，減輕負重。若需自行搭帳，依人數、地形、天氣選擇：</p>
+        <div class="tent-grid">
+          <div class="tent-card">
+            <div class="tent-name">天幕帳</div>
+            <div class="tent-type">Tarp · 防水布幕搭建</div>
+            <p class="tent-desc">簡易露營用，以防水布幕為主體，搭建靈活。</p>
+            <p class="tent-pro">✓ 輕便<br>✓ 天氣好時通風</p>
+            <p class="tent-con" style="margin-top:0.5rem">✗ 不耐強風豪雨<br>✗ 防護性低</p>
+          </div>
+          <div class="tent-card">
+            <div class="tent-name">單層帳</div>
+            <div class="tent-type">Shelter · 需繩索支撐</div>
+            <p class="tent-desc">四周有遮蔽，需依靠繩索、杆、枝或樹木支撐搭建。</p>
+            <p class="tent-pro">✓ 四周遮蔽<br>✓ 避免風直接吹</p>
+            <p class="tent-con" style="margin-top:0.5rem">✗ 搭建較麻煩<br>✗ 依賴地形</p>
+          </div>
+          <div class="tent-card featured">
+            <span class="tent-badge">首選推薦</span>
+            <div class="tent-name">獨立帳</div>
+            <div class="tent-type">Tent · 帳柱＋內帳＋外帳</div>
+            <p class="tent-desc">不需拉繩即可自立，可立於平地，視風雨加拉繩。適應性最強。</p>
+            <p class="tent-pro">✓ 可立於平地<br>✓ 最方便靈活<br>✓ 適應性最強</p>
+            <p class="tent-con" style="margin-top:0.5rem">✗ 較重</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: TRAINING -->
+  <section id="training" class="section-block reveal">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">體能訓練</h2>
+    </div>
+
+    <div class="training-grid">
+      <div class="training-card">
+        <div class="training-icon">🏃</div>
+        <div class="training-name">循序漸進</div>
+        <p class="training-text">規劃 6～12 週訓練計畫，以跑步為例逐步縮短完成時間，讓身體有適應期。</p>
+      </div>
+      <div class="training-card">
+        <div class="training-icon">⚡</div>
+        <div class="training-name">強度增加</div>
+        <p class="training-text">增加距離、縮短完成時間、增加跑步時間，三種方式交替提升體能上限。</p>
+      </div>
+      <div class="training-card">
+        <div class="training-icon">🔄</div>
+        <div class="training-name">交叉練習</div>
+        <p class="training-text">間歇訓練結合重量訓練，動作集中在腿部肌群和核心肌群。一三五強度、二四六交叉。</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Noto Serif TC',serif; font-weight:400; font-size:0.95rem; color:var(--ink); margin-bottom:1rem;">跑步進度範例（3km 目標）</h3>
+    <div class="progress-list">
+      <div class="progress-row">
+        <span class="prog-week">第 1 週</span>
+        <div class="prog-bar-bg"><div class="prog-bar-fill" style="width:48%"></div></div>
+        <span class="prog-target">25 分鐘</span>
+      </div>
+      <div class="progress-row">
+        <span class="prog-week">第 2 週</span>
+        <div class="prog-bar-bg"><div class="prog-bar-fill" style="width:52%"></div></div>
+        <span class="prog-target">24 分鐘</span>
+      </div>
+      <div class="progress-row">
+        <span class="prog-week">第 3 週</span>
+        <div class="prog-bar-bg"><div class="prog-bar-fill" style="width:54%"></div></div>
+        <span class="prog-target">23.5 分鐘</span>
+      </div>
+      <div class="progress-row">
+        <span class="prog-week">極限參考</span>
+        <div class="prog-bar-bg"><div class="prog-bar-fill" style="width:100%; background:var(--forest)"></div></div>
+        <span class="prog-target">12 分鐘</span>
+      </div>
+    </div>
+
+    <div class="tip-box" style="margin-top:1.5rem">
+      <strong style="color:var(--forest)">體適能 333 原則：</strong>
+      無法規律訓練時，每週至少 3 天、每天至少 30 分鐘、每次心跳達每分鐘 130 次，維持基本登山負荷體能。
+    </div>
+  </section>
+
+  <!-- SECTION 4: GUARDIAN -->
+  <section id="guardian" class="section-block reveal">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">登山計畫留守人</h2>
+    </div>
+
+    <div class="guardian-layout">
+      <div>
+        <h3 style="font-family:'Noto Serif TC',serif; font-weight:400; font-size:0.95rem; color:var(--ink); margin-bottom:1rem;">出發前交付給留守人</h3>
+        <div class="info-list">
+          <div class="info-row">
+            <span class="info-key">入山時間</span>
+            <span class="info-val">出發確切日期與時間</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">下山時間</span>
+            <span class="info-val">預計完成日期，含彈性時間</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">過夜地點</span>
+            <span class="info-val">每晚停留與宿營位置</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">通報頻率</span>
+            <span class="info-val">每 1 天，不超過 2 天一次聯繫</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">緊急聯繫</span>
+            <span class="info-val">當地山難搜救單位電話</span>
+          </div>
+        </div>
+
+        <div class="alert-box">
+          ⚠ 中級山林訊號差，預留彈性時間半天到 1 天。若失聯過久，留守人可根據路程進度判斷是否啟動救援。
+        </div>
+      </div>
+
+      <div>
+        <h3 style="font-family:'Noto Serif TC',serif; font-weight:400; font-size:0.95rem; color:var(--ink); margin-bottom:1rem;">通訊與裝備準備</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>建議做法</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>電力準備</td>
+              <td>攜帶足夠電池與行動電源，行進時開飛航模式省電</td>
+            </tr>
+            <tr>
+              <td>GPS 設定</td>
+              <td>應隨時關閉 GPS，需要時再開</td>
+            </tr>
+            <tr>
+              <td>離線地圖</td>
+              <td>出發前下載專業登山 APP 的離線軌跡與地圖</td>
+            </tr>
+            <tr>
+              <td>通報方式</td>
+              <td>用手機通話告知進度，避免用通訊軟體傳送訊息</td>
+            </tr>
+            <tr>
+              <td>留守人選擇</td>
+              <td>優先選熟悉自己習慣、登過該山的親友</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: CALCULATOR -->
+  <section id="calculator" class="section-block reveal">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">行程時間計算器</h2>
+    </div>
+
+    <div class="calculator">
+      <p class="calc-title">根據距離與坡度估算行走時間</p>
+      <div class="calc-grid">
+        <div class="form-group">
+          <label>總距離（公里）</label>
+          <input type="number" id="distance" value="10" min="0.5" max="100" step="0.5" oninput="calcTime()">
+        </div>
+        <div class="form-group">
+          <label>主要坡度</label>
+          <select id="slope" onchange="calcTime()">
+            <option value="3">平路 / 緩坡（&lt;3%）</option>
+            <option value="2" selected>一般上坡（5–15%）</option>
+            <option value="1">陡坡（&gt;20%）</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>休息次數（次）</label>
+          <input type="number" id="breaks" value="3" min="0" max="20" oninput="calcTime()">
+        </div>
+        <div class="form-group">
+          <label>每次休息時間（分鐘）</label>
+          <input type="number" id="breakTime" value="10" min="5" max="30" oninput="calcTime()">
+        </div>
+      </div>
+
+      <div class="calc-result">
+        <div class="result-item">
+          <span class="result-val" id="res-speed">2 km/h</span>
+          <span class="result-label">預估速度</span>
+        </div>
+        <div class="result-item">
+          <span class="result-val" id="res-walk">5h 00m</span>
+          <span class="result-label">步行時間</span>
+        </div>
+        <div class="result-item">
+          <span class="result-val" id="res-total">5h 30m</span>
+          <span class="result-label">總行程時間</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem;">
+      <h3 style="font-family:'Noto Serif TC',serif; font-weight:400; font-size:0.95rem; color:var(--ink); margin-bottom:1.25rem;">坡度對速度的影響</h3>
+      <div class="grade-bars">
+        <div class="grade-row">
+          <span class="grade-label">平路 / 緩坡</span>
+          <div class="grade-bar-bg"><div class="grade-bar-fill" style="width:100%"></div></div>
+          <span class="grade-speed">3 km/h</span>
+        </div>
+        <div class="grade-row">
+          <span class="grade-label">一般上坡</span>
+          <div class="grade-bar-bg"><div class="grade-bar-fill" style="width:66%"></div></div>
+          <span class="grade-speed">2 km/h</span>
+        </div>
+        <div class="grade-row">
+          <span class="grade-label">陡坡 &gt;20%</span>
+          <div class="grade-bar-bg"><div class="grade-bar-fill" style="width:33%"></div></div>
+          <span class="grade-speed">1 km/h</span>
+        </div>
+      </div>
+      <p style="font-size:0.78rem; color:var(--ink-3); margin-top:1rem; line-height:1.9;">
+        ▲ 上坡費力、速度慢；▼ 下坡雖快，但膝蓋負擔大；◆ 平緩路段適合調節體能與休息。
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">山林知識系統</div>
+    <p class="footer-desc">整合 Leave No Trace、裝備系統、體能訓練與行程規劃的台灣登山知識平台。</p>
+  </div>
+  <div>
+    <div class="footer-col-title">章節索引</div>
+    <ul class="footer-links">
+      <li><a href="#lnt">無痕山林 LNT</a></li>
+      <li><a href="#gear">裝備系統</a></li>
+      <li><a href="#training">體能訓練</a></li>
+      <li><a href="#guardian">留守人制度</a></li>
+      <li><a href="#calculator">行程計算器</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-col-title">重要提醒</div>
+    <p class="footer-desc">挑戰極限路線需充分訓練，仍有判斷失準或氣候異常的風險，不可輕忽。山難發生時，請立即聯繫留守人並撥打 119。</p>
+  </div>
+</footer>
+
+<script>
+function switchTab(e, id) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  e.target.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+
+function calcTime() {
+  const dist = parseFloat(document.getElementById('distance').value) || 10;
+  const speedKmh = parseFloat(document.getElementById('slope').value);
+  const breaks = parseInt(document.getElementById('breaks').value) || 0;
+  const breakMin = parseInt(document.getElementById('breakTime').value) || 10;
+
+  const walkMins = Math.round((dist / speedKmh) * 60);
+  const breakMins = breaks * breakMin;
+  const totalMins = walkMins + breakMins;
+
+  const fmtTime = m => {
+    const h = Math.floor(m / 60);
+    const min = m % 60;
+    return h > 0 ? `${h}h ${String(min).padStart(2,'0')}m` : `${min}m`;
+  };
+
+  const speedLabels = {3: '3 km/h', 2: '2 km/h', 1: '1 km/h'};
+  document.getElementById('res-speed').textContent = speedLabels[speedKmh];
+  document.getElementById('res-walk').textContent = fmtTime(walkMins);
+  document.getElementById('res-total').textContent = fmtTime(totalMins);
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+calcTime();
+</script>
+</body>
+</html>
